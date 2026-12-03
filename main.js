@@ -14,7 +14,6 @@
     playground: { bg: '#F4A81D', fg: '#161615', mu: '#40300C', line: '#D28E0C' }
   };
   const root = document.documentElement;
-  const roomName = document.getElementById('roomName');
   const meta = document.querySelector('meta[name="theme-color"]');
   let current = 'base';
 
@@ -33,13 +32,13 @@
       if (!e.isIntersecting) return;
       current = e.target.dataset.room;
       paint(current);
-      roomName.textContent = e.target.dataset.name || '';
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => io.observe(s));
 
   // Index: hovering a project previews its room and a thumbnail that follows the pointer.
   const peek = document.getElementById('peek');
+  document.querySelectorAll('.index a').forEach((a) => { const i = new Image(); i.src = a.dataset.thumb; });
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('.index a').forEach((a) => {
     const enter = () => {
@@ -54,7 +53,7 @@
   });
   if (fine) {
     window.addEventListener('pointermove', (e) => {
-      peek.style.left = (e.clientX + 180) + 'px';
+      peek.style.left = (e.clientX + 32) + 'px';
       peek.style.top = e.clientY + 'px';
     }, { passive: true });
   }
@@ -102,4 +101,93 @@
     });
   });
   lb.addEventListener('click', (e) => { if (e.target !== lbCap) lb.close(); });
+})();
+
+// ---- Playful bits: light, all optional, all off for reduced motion where it matters ----
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Cairo clock in the bar
+  const clock = document.getElementById('clock');
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' });
+  const tick = () => { clock.textContent = 'Cairo ' + fmt.format(new Date()); };
+  tick(); setInterval(tick, 20000);
+
+  // Bar shows chapter number, name and the room's background hex
+  const no = document.getElementById('roomNo');
+  const label = document.getElementById('roomLabel');
+  const hex = document.getElementById('roomHex');
+  const total = document.querySelectorAll('.chapter').length;
+  const pad = (n) => String(n).padStart(2, '0');
+  const readHex = () => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toUpperCase();
+  const obs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const s = e.target;
+    no.textContent = (s.dataset.no || '00') + '/' + pad(total);
+    label.textContent = s.dataset.name || '';
+    requestAnimationFrame(() => { hex.textContent = readHex(); });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.room').forEach((s) => obs.observe(s));
+
+  // Chapter titles decode once when they first enter the screen
+  if (!reduce) {
+    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz/#%&*+=';
+    const decode = (el) => {
+      const final = el.textContent;
+      el.setAttribute('aria-label', final);
+      const start = performance.now(), dur = 700;
+      const step = (t) => {
+        const p = Math.min(1, (t - start) / dur);
+        const fixed = Math.floor(p * final.length);
+        let out = final.slice(0, fixed);
+        for (let i = fixed; i < final.length; i++) {
+          out += final[i] === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0];
+        }
+        el.textContent = out;
+        if (p < 1) requestAnimationFrame(step); else el.textContent = final;
+      };
+      requestAnimationFrame(step);
+    };
+    const tio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { tio.unobserve(e.target); decode(e.target); }
+    }), { threshold: 0.6 });
+    document.querySelectorAll('.ch-title, .contact-title').forEach((t) => tio.observe(t));
+  }
+
+  // Grid overlay: press G or use the footer button
+  const overlay = document.getElementById('gridOverlay');
+  const btn = document.getElementById('gridBtn');
+  const toggleGrid = () => {
+    const on = overlay.classList.toggle('on');
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Hide the grid (G)' : 'Show the grid (G)';
+  };
+  btn.addEventListener('click', toggleGrid);
+  window.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() !== 'g' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/input|textarea|select/i.test(document.activeElement.tagName)) return;
+    toggleGrid();
+  });
+
+  // Crosshair cursor with live coordinates
+  if (fine) {
+    const xh = document.querySelector('.xhair');
+    const hx = xh.querySelector('.xh-x'), hy = xh.querySelector('.xh-y'), rd = xh.querySelector('.xh-read');
+    let x = 0, y = 0, queued = false;
+    const draw = () => {
+      queued = false;
+      hx.style.transform = `translateY(${y}px)`;
+      hy.style.transform = `translateX(${x}px)`;
+      rd.style.transform = `translate(${x + 10}px, ${y + 10}px)`;
+      rd.textContent = `x ${pad(Math.round(x)).padStart(4, '0')}  y ${String(Math.round(y + window.scrollY)).padStart(5, '0')}`;
+    };
+    window.addEventListener('pointermove', (e) => {
+      x = e.clientX; y = e.clientY;
+      if (!xh.classList.contains('on')) { xh.classList.add('on'); document.body.classList.add('xh-active'); }
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { xh.classList.remove('on'); document.body.classList.remove('xh-active'); });
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+  }
 })();
