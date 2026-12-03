@@ -248,20 +248,8 @@ figure img { width: 100%; cursor: zoom-in; }
 }
 .grid-btn:hover, .grid-btn[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
 
-/* Crosshair cursor with coordinates */
-.xhair { position: fixed; inset: 0; z-index: 40; pointer-events: none; mix-blend-mode: difference; display: none; }
-.xhair.on { display: block; }
-.xh-x, .xh-y { position: absolute; background: #fff; }
-.xh-x { left: 0; right: 0; height: 1px; top: 0; }
-.xh-y { top: 0; bottom: 0; width: 1px; left: 0; }
-.xh-read { position: absolute; left: 0; top: 0; font: 400 11px/1 var(--mono); color: #fff; letter-spacing: .06em; white-space: nowrap; }
-body.xh-active, body.xh-active a, body.xh-active button { cursor: none; }
-body.xh-active figure img { cursor: none; }
-body.xh-active input[type=range], body.xh-active .cmp-frame { cursor: ew-resize; }
-
-@media (hover: none), (pointer: coarse) { .xhair { display: none !important; } .grid-btn { display: none; } }
+@media (hover: none), (pointer: coarse) { .grid-btn { display: none; } }
 .lightbox { cursor: zoom-out; }
-body.xh-active .lightbox .lb-close { cursor: pointer; }
 
 /* About me, top of the page */
 .me { padding-bottom: clamp(24px, 4vh, 48px); }

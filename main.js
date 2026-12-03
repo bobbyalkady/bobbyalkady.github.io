@@ -170,24 +170,4 @@
     toggleGrid();
   });
 
-  // Crosshair cursor with live coordinates
-  if (fine) {
-    const xh = document.querySelector('.xhair');
-    const hx = xh.querySelector('.xh-x'), hy = xh.querySelector('.xh-y'), rd = xh.querySelector('.xh-read');
-    let x = 0, y = 0, queued = false;
-    const draw = () => {
-      queued = false;
-      hx.style.transform = `translateY(${y}px)`;
-      hy.style.transform = `translateX(${x}px)`;
-      rd.style.transform = `translate(${x + 10}px, ${y + 10}px)`;
-      rd.textContent = `x ${pad(Math.round(x)).padStart(4, '0')}  y ${String(Math.round(y + window.scrollY)).padStart(5, '0')}`;
-    };
-    window.addEventListener('pointermove', (e) => {
-      x = e.clientX; y = e.clientY;
-      if (!xh.classList.contains('on')) { xh.classList.add('on'); document.body.classList.add('xh-active'); }
-      if (!queued) { queued = true; requestAnimationFrame(draw); }
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => { xh.classList.remove('on'); document.body.classList.remove('xh-active'); });
-    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
-  }
 })();
