@@ -265,3 +265,92 @@ figure img { width: 100%; cursor: zoom-in; }
   .me-table dt { margin-bottom: 4px; }
 }
 @media (max-width: 560px) { .bar-clock { display: none; } }
+
+/* ---------- Chapter bodies: justified rows ---------- */
+.body { display: flex; flex-direction: column; gap: clamp(40px, 6vw, 96px); }
+.body > * { width: 100%; }
+.body > .sync-line { width: calc(100% + 2 * var(--pad)); }
+.row { display: flex; gap: var(--gap); align-items: flex-start; }
+.row > figure { flex-basis: 0; flex-grow: 1; min-width: 0; }
+.row > figure img { width: 100%; }
+.row.band { gap: 0; }
+.row.band > figure figcaption { padding-right: var(--gap); }
+.row.trio > figure img { max-width: 360px; margin: 0 auto; }
+.row.trio > figure { background: none; }
+.row.trio figcaption { text-align: center; margin-left: auto; margin-right: auto; max-width: 30ch; }
+
+/* Masrawy before and after */
+.duo { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--line); }
+.duo-cell { display: grid; grid-template-rows: 1fr auto; place-items: center; padding: clamp(24px, 4vw, 64px); min-height: clamp(280px, 34vw, 520px); }
+.duo-cell + .duo-cell { border-left: 1px solid var(--line); }
+.duo-cell img { width: auto; max-width: min(100%, 380px); max-height: 380px; cursor: zoom-in; }
+.duo-cell .duo-small { max-width: min(100%, 420px); }
+.duo-cell figcaption { justify-self: start; }
+
+/* Swatches */
+.swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.swatch {
+  all: unset; box-sizing: border-box; cursor: pointer; background: var(--c); color: var(--i);
+  min-height: clamp(150px, 18vw, 260px); padding: 14px; display: flex; flex-direction: column; gap: 4px;
+  font: 500 15px/1.3 var(--sans);
+}
+.swatch .sw-role, .swatch .sw-hex { font: 400 12px/1.4 var(--mono); letter-spacing: .06em; opacity: .8; }
+.swatch .sw-hex { margin-top: auto; }
+.swatch:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
+.swatch.copied .sw-hex::after { content: "  copied"; }
+.swatches + .cap { margin-top: calc(-1 * clamp(40px, 6vw, 96px) + 12px); }
+
+/* Masrawy switcher keeps its own black stage */
+.switcher .sw-stage { max-width: none; aspect-ratio: 21 / 9; }
+
+/* Phone screens, side by side at phone size */
+.screens { display: flex; justify-content: center; gap: clamp(24px, 6vw, 120px); }
+.screens > figure { flex: 0 1 300px !important; }
+.screens img { width: 100%; }
+
+/* Terraline, built from the brand book */
+.tl-logo { display: block; background: var(--ink, #624C5F);
+  -webkit-mask: url(img/tl-logo-mask.webp) center / contain no-repeat; mask: url(img/tl-logo-mask.webp) center / contain no-repeat;
+  aspect-ratio: 1800 / 281; width: min(70%, 520px); }
+.tl-hero { padding: 0; }
+.tl-big { width: 100%; --ink: #624C5F; }
+.tl-tiles { display: grid; grid-template-columns: 1fr 1fr; }
+.tl-tile { background: var(--bg); aspect-ratio: 16 / 9; display: grid; place-items: center; position: relative; }
+.tl-tile .tl-logo { width: 46%; }
+.tl-cap { position: absolute; left: 16px; bottom: 14px; font: 400 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--ink); opacity: .85; }
+.tl-type { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap); align-items: end; border-top: 1px solid var(--line); padding-top: 32px; }
+.tl-tagline { margin: 0; font: italic 300 clamp(48px, 7vw, 120px)/1 "Cormorant Garamond", Georgia, serif; letter-spacing: -.01em; }
+.tl-sans { margin: 0 0 12px; font: 400 clamp(20px, 1.8vw, 28px)/1.3 "Instrument Sans", var(--sans); }
+
+/* Sync */
+#sync { position: relative; overflow: hidden; }
+.sync-line { display: block; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); height: clamp(160px, 22vw, 360px); overflow: visible; }
+.sync-line path { fill: none; stroke: #D9592A; stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sy-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sy-tile { background: var(--bg); aspect-ratio: 5 / 3; display: grid; place-items: center; position: relative; }
+.sy-lockup { display: flex; align-items: center; gap: 4%; width: 62%; }
+.sy-s, .sy-w { display: block; }
+.sy-s { background: var(--s); aspect-ratio: 318 / 355; width: 32%;
+  -webkit-mask: url(img/sy-s-mask.webp) center / contain no-repeat; mask: url(img/sy-s-mask.webp) center / contain no-repeat; }
+.sy-w { background: var(--w); aspect-ratio: 599 / 230; width: 64%;
+  -webkit-mask: url(img/sy-word-mask.webp) center / contain no-repeat; mask: url(img/sy-word-mask.webp) center / contain no-repeat; }
+.sy-cap { position: absolute; left: 14px; bottom: 12px; font: 400 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--w); opacity: .85; }
+.rhythm { display: grid; grid-template-columns: repeat(24, 1fr); align-items: end; height: 72px; border-bottom: 1px solid var(--line); }
+.rhythm i { justify-self: center; width: 2px; height: 34%; background: var(--fg); opacity: .55; }
+.rhythm i.six { height: 70%; opacity: .9; }
+.rhythm i.now { background: #D9592A; opacity: 1; width: 4px; height: 100%; }
+.rhythm-cap { margin-top: calc(-1 * clamp(40px, 6vw, 96px) + 12px); }
+
+@media (max-width: 760px) {
+  .row { flex-wrap: wrap; }
+  .row > figure { flex-basis: 100% !important; }
+  .row.keep { flex-wrap: nowrap; }
+  .row.keep > figure { flex-basis: 0 !important; }
+  .duo { grid-template-columns: 1fr; }
+  .duo-cell + .duo-cell { border-left: 0; border-top: 1px solid var(--line); }
+  .swatches { grid-template-columns: repeat(3, 1fr); }
+  .tl-tiles, .sy-tiles { grid-template-columns: 1fr; }
+  .tl-type { grid-template-columns: 1fr; }
+  .screens > figure { flex-basis: 44% !important; }
+  .switcher .sw-stage { aspect-ratio: 3 / 2; }
+}

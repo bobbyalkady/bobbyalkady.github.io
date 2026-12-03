@@ -171,3 +171,40 @@
   });
 
 })();
+
+// ---- Chapter tools: swatch copy, Sync line drawn by scroll, rhythm marks with the Cairo hour ----
+(() => {
+  document.querySelectorAll('.swatch').forEach((s) => s.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(s.dataset.hex); } catch (e) {}
+    s.classList.add('copied'); setTimeout(() => s.classList.remove('copied'), 1200);
+  }));
+
+  const path = document.querySelector('.sync-line path');
+  if (path) {
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const svg = path.ownerSVGElement;
+    const draw = () => {
+      if (reduce) { path.style.strokeDashoffset = 0; return; }
+      const r = svg.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.9)));
+      path.style.strokeDashoffset = len * (1 - p);
+    };
+    draw(); addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+  }
+
+  const rh = document.getElementById('rhythm');
+  if (rh) {
+    const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date())) % 24;
+    for (let i = 0; i < 24; i++) {
+      const m = document.createElement('i');
+      if (i % 6 === 0) m.className = 'six';
+      if (i === hour) m.className += ' now';
+      rh.appendChild(m);
+    }
+    document.getElementById('rhythmNow').textContent = String(hour).padStart(2, '0') + ':00';
+  }
+
+  // Images inside the new rows open in the lightbox too
+})();
