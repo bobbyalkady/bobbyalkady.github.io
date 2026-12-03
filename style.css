@@ -354,3 +354,13 @@ figure img { width: 100%; cursor: zoom-in; }
   .screens > figure { flex-basis: 44% !important; }
   .switcher .sw-stage { aspect-ratio: 3 / 2; }
 }
+
+/* Masrawy: the new mark leads, the comparison comes after */
+.mas-hero { display: grid; justify-items: center; padding: clamp(24px, 4vw, 64px) 0 0; }
+.mas-hero img { width: min(60vw, 440px); cursor: zoom-in; }
+.mas-hero figcaption { max-width: 52ch; text-align: center; margin-top: 28px; }
+.duo-tag { justify-self: start; align-self: start; font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mu); }
+.duo-compare .duo-cell { grid-template-rows: auto 1fr auto; min-height: clamp(240px, 26vw, 400px); }
+.duo-compare .is-before img { max-width: min(100%, 300px); filter: grayscale(1); opacity: .55; }
+.duo-compare .is-after img { max-height: 220px; }
+.duo-compare .is-after .duo-tag { color: var(--fg); }
