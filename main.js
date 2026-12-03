@@ -2,16 +2,16 @@
   // Each chapter is a room in its brand's colours. Fonts never change.
   const rooms = {
     base:       { bg: '#161615', fg: '#F2F0EC', mu: '#A6A39D', line: '#3A3A37' },
-    masrawy:    { bg: '#F7F5F5', fg: '#1D1D1D', mu: '#5C5A55', line: '#D9D6D6' },
-    yallakora:  { bg: '#000000', fg: '#FFFFFF', mu: '#A6A39D', line: '#2E2E2E' },
-    rashapasha: { bg: '#13301F', fg: '#F3E7D7', mu: '#C9B48F', line: '#2F4C3A' },
-    phlog:      { bg: '#F9C716', fg: '#2B2B2B', mu: '#4F461C', line: '#D9AC0C' },
+    masrawy:    { bg: '#F7F5F6', fg: '#1D1D1D', mu: '#5C5A55', line: '#DAD6D8' },
+    yallakora:  { bg: '#000000', fg: '#FFFFFF', mu: '#A6A39D', line: '#2A2A2A' },
+    rashapasha: { bg: '#12301F', fg: '#F3E7D7', mu: '#C9B48F', line: '#2D4A39' },
+    phlog:      { bg: '#FAC717', fg: '#2B2B2B', mu: '#4F461C', line: '#D9AC0C' },
     cairoworks: { bg: '#FFFFFF', fg: '#000000', mu: '#5C5A55', line: '#DADADA' },
-    gulf:       { bg: '#1C1F63', fg: '#F2F0EC', mu: '#BEBCDD', line: '#363A8C' },
+    gulf:       { bg: '#100E3C', fg: '#F2F0EC', mu: '#B4B2D6', line: '#2C2A66' },
     terraline:  { bg: '#F5F2EE', fg: '#624C5F', mu: '#6E6670', line: '#D9D5CF' },
-    sync:       { bg: '#2B1E19', fg: '#EFE7E1', mu: '#BBA99E', line: '#4A3830' },
-    more:       { bg: '#FFFFFF', fg: '#161615', mu: '#5C5A55', line: '#DADADA' },
-    playground: { bg: '#F4A81D', fg: '#161615', mu: '#40300C', line: '#D28E0C' }
+    sync:       { bg: '#2A1D19', fg: '#EFE7E1', mu: '#BBA99E', line: '#4A3830' },
+    more:       { bg: '#000000', fg: '#F2F0EC', mu: '#A6A39D', line: '#2A2A2A' },
+    playground: { bg: '#F6AD0A', fg: '#161615', mu: '#40300C', line: '#D28E0C' }
   };
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
