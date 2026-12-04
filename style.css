@@ -364,3 +364,22 @@ figure img { width: 100%; cursor: zoom-in; }
 .duo-compare .is-before img { max-width: min(100%, 300px); filter: grayscale(1); opacity: .55; }
 .duo-compare .is-after img { max-height: 220px; }
 .duo-compare .is-after .duo-tag { color: var(--fg); }
+
+/* Playground pinboard */
+.board { position: relative; height: clamp(900px, 78vw, 1300px); border-top: 1px solid var(--fg); border-bottom: 1px solid var(--line); overflow: hidden; touch-action: none; }
+.pin { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: rotate(var(--r)); cursor: grab; user-select: none;
+  transition: transform .5s var(--ease), left .6s var(--ease), top .6s var(--ease); }
+.pin.drag { cursor: grabbing; transition: none; transform: rotate(0deg) scale(1.04); }
+.pin img { width: 100%; cursor: inherit; pointer-events: none; }
+.pin figcaption { margin-top: 6px; font-size: 11px; color: var(--fg); opacity: 0; transition: opacity .2s; }
+.pin:hover figcaption, .pin.drag figcaption { opacity: 1; }
+.board.tidy .pin { transform: rotate(0deg); }
+.board-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: calc(-1 * clamp(40px, 6vw, 96px) + 12px); }
+.board-bar .cap { margin: 0 auto 0 0; }
+.board-bar .grid-btn { display: inline-block; }
+@media (max-width: 760px) {
+  .board { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 0; touch-action: auto; }
+  .pin { position: static; width: auto; transform: none !important; }
+  .pin figcaption { opacity: 1; }
+  .board-bar .grid-btn { display: none; }
+}

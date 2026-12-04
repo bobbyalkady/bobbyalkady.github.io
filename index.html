@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Instrument+Sans:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -223,9 +223,9 @@
     <header class="ch-head">
       <p class="label">Personal work</p>
       <h2 class="ch-title">Playground</h2>
-      <p class="ch-lead">Pixel art, drawn pixel by pixel, since my master’s graduation project, a game called Xubbo.</p>
+      <p class="ch-lead">What I make when nobody asked. Pixel art since my master’s project, a little game called Xubbo, plus drawings in a looser hand.</p>
     </header>
-    <div class="body"><div class="row "><figure class="pixel" style="flex:1.0000"><img src="img/pl-portrait.webp" alt="Pixel portrait of a bearded man on yellow" width="523" height="523" loading="lazy" decoding="async"><figcaption>Portrait</figcaption></figure><figure class="pixel" style="flex:1.0366"><img src="img/pl-planb.webp" alt="PLAN-B cover: a pixel car driving toward a green city skyline" width="1304" height="1258" loading="lazy" decoding="async"><figcaption>PLAN-B cover for Lege-Cy</figcaption></figure><figure class="pixel" style="flex:1.5876"><img src="img/pl-arcade.webp" alt="Pixel arcade level from Xubbo" width="716" height="451" loading="lazy" decoding="async"><figcaption>The arcade level from Xubbo</figcaption></figure></div></div>
+    <div class="body"><div class="board" id="board"><figure class="pin pixel" style="--x:2%;--y:4%;--w:300px;--r:-3deg"><img src="img/pl-portrait.webp" alt="Self-portrait" width="523" height="523" loading="lazy" draggable="false"><figcaption>Self-portrait</figcaption></figure><figure class="pin pixel" style="--x:30%;--y:2%;--w:380px;--r:2deg"><img src="img/pl-sofa.gif" alt="The sofa, a looping self-portrait" width="480" height="307" loading="lazy" draggable="false"><figcaption>The sofa, a looping self-portrait</figcaption></figure><figure class="pin pixel" style="--x:64%;--y:6%;--w:300px;--r:-2deg"><img src="img/pl-planb.webp" alt="PLAN-B cover for Lege-Cy" width="1304" height="1258" loading="lazy" draggable="false"><figcaption>PLAN-B cover for Lege-Cy</figcaption></figure><figure class="pin pixel" style="--x:2%;--y:42%;--w:330px;--r:1deg"><img src="img/pl-arcade.webp" alt="Xubbo, my master’s game: the arcade" width="716" height="451" loading="lazy" draggable="false"><figcaption>Xubbo, my master’s game: the arcade</figcaption></figure><figure class="pin pixel" style="--x:36%;--y:44%;--w:320px;--r:-4deg"><img src="img/pl-diner.webp" alt="Xubbo: the diner" width="718" height="455" loading="lazy" draggable="false"><figcaption>Xubbo: the diner</figcaption></figure><figure class="pin pixel" style="--x:68%;--y:40%;--w:220px;--r:3deg"><img src="img/pl-hat.webp" alt="Portrait in a bowler hat" width="530" height="663" loading="lazy" draggable="false"><figcaption>Portrait in a bowler hat</figcaption></figure><figure class="pin pixel" style="--x:86%;--y:38%;--w:150px;--r:-2deg"><img src="img/pl-officer.webp" alt="The officer" width="1080" height="1080" loading="lazy" draggable="false"><figcaption>The officer</figcaption></figure><figure class="pin pixel" style="--x:56%;--y:74%;--w:220px;--r:2deg"><img src="img/pl-ape.webp" alt="Ape, mid-business" width="1000" height="1000" loading="lazy" draggable="false"><figcaption>Ape, mid-business</figcaption></figure><figure class="pin pixel" style="--x:80%;--y:70%;--w:170px;--r:-5deg"><img src="img/pl-cone.webp" alt="Ice cream, clicked" width="987" height="987" loading="lazy" draggable="false"><figcaption>Ice cream, clicked</figcaption></figure><figure class="pin pixel" style="--x:8%;--y:78%;--w:200px;--r:4deg"><img src="img/pl-head.webp" alt="Head study" width="900" height="900" loading="lazy" draggable="false"><figcaption>Head study</figcaption></figure><figure class="pin" style="--x:30%;--y:80%;--w:220px;--r:-1deg"><img src="img/pl-rat.webp" alt="Pink rat, textured brush" width="900" height="900" loading="lazy" draggable="false"><figcaption>Pink rat, textured brush</figcaption></figure><figure class="pin" style="--x:16%;--y:58%;--w:170px;--r:-6deg"><img src="img/pl-cat.webp" alt="Black cat" width="900" height="900" loading="lazy" draggable="false"><figcaption>Black cat</figcaption></figure><figure class="pin" style="--x:48%;--y:24%;--w:170px;--r:5deg"><img src="img/pl-popsicle.webp" alt="Popsicle head" width="900" height="900" loading="lazy" draggable="false"><figcaption>Popsicle head</figcaption></figure><figure class="pin" style="--x:88%;--y:8%;--w:160px;--r:4deg"><img src="img/pl-dot.webp" alt="The odd one out" width="900" height="900" loading="lazy" draggable="false"><figcaption>The odd one out</figcaption></figure></div><div class="board-bar"><p class="cap">Personal work. Drag things around, double-click to bring one forward.</p><button type="button" class="grid-btn" id="tidy">Tidy up</button><button type="button" class="grid-btn" id="mess">Mess it up</button></div></div>
   </div>
 </section>
 
@@ -258,6 +258,6 @@
   <p class="lb-cap"></p>
 </dialog>
 
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>

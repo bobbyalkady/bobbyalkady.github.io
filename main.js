@@ -208,3 +208,42 @@
 
   // Images inside the new rows open in the lightbox too
 })();
+
+// ---- Playground pinboard: drag, bring forward, tidy, mess ----
+(() => {
+  const board = document.getElementById('board');
+  if (!board || !matchMedia('(min-width: 761px)').matches) return;
+  const pins = [...board.querySelectorAll('.pin')];
+  const start = pins.map((p) => [p.style.getPropertyValue('--x'), p.style.getPropertyValue('--y'), p.style.getPropertyValue('--r')]);
+  let z = 10;
+  pins.forEach((p) => {
+    let ox, oy, sx, sy, moved;
+    p.addEventListener('pointerdown', (e) => {
+      p.setPointerCapture(e.pointerId); p.classList.add('drag'); p.style.zIndex = ++z; moved = false;
+      const br = board.getBoundingClientRect(); ox = e.clientX; oy = e.clientY; sx = p.offsetLeft; sy = p.offsetTop;
+      p._br = br;
+    });
+    p.addEventListener('pointermove', (e) => {
+      if (!p.classList.contains('drag')) return;
+      moved = true;
+      const nx = Math.max(-p.offsetWidth / 2, Math.min(p._br.width - p.offsetWidth / 2, sx + e.clientX - ox));
+      const ny = Math.max(-40, Math.min(p._br.height - 80, sy + e.clientY - oy));
+      p.style.left = nx + 'px'; p.style.top = ny + 'px';
+    });
+    p.addEventListener('pointerup', () => p.classList.remove('drag'));
+    p.addEventListener('dblclick', () => { p.style.zIndex = ++z; });
+    p.addEventListener('click', (e) => { if (moved) e.stopImmediatePropagation(); }, true);
+  });
+  document.getElementById('tidy').addEventListener('click', () => {
+    board.classList.add('tidy');
+    const cols = 5, W = board.clientWidth / cols;
+    pins.forEach((p, i) => { p.style.left = (i % cols) * W + 12 + 'px'; p.style.top = Math.floor(i / cols) * (board.clientHeight / 3) + 12 + 'px'; });
+  });
+  document.getElementById('mess').addEventListener('click', () => {
+    board.classList.remove('tidy');
+    pins.forEach((p) => {
+      p.style.left = Math.random() * 82 + '%'; p.style.top = Math.random() * 78 + '%';
+      p.style.setProperty('--r', (Math.random() * 14 - 7).toFixed(1) + 'deg');
+    });
+  });
+})();
