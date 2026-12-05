@@ -301,7 +301,9 @@ figure img { width: 100%; cursor: zoom-in; }
 .swatches + .cap { margin-top: calc(-1 * clamp(40px, 6vw, 96px) + 12px); }
 
 /* Masrawy switcher keeps its own black stage */
-.switcher .sw-stage { max-width: none; aspect-ratio: 21 / 9; }
+.switcher .sw-stage { max-width: none; aspect-ratio: 2.2 / 1; max-height: none; background: #000; transition: background-color .3s; }
+.switcher .sw-stage:has(img[data-sw="mourning"]:not([hidden])) { background: #F7F5F6; }
+.switcher .sw-stage img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
 
 /* Phone screens, side by side at phone size */
 .screens { display: flex; justify-content: center; gap: clamp(24px, 6vw, 120px); }
@@ -392,3 +394,31 @@ figure img { width: 100%; cursor: zoom-in; }
 
 .duo-compare .is-after .duo-lockup { width: min(100%, 460px); max-width: none; max-height: none; }
 .duo-compare .is-before img { width: min(100%, 360px); max-width: none; image-rendering: auto; }
+
+/* App screens get device-like rounded corners */
+.screen-r img, .screens img, img[src*="fz-mobile"], img[src*="rp-store-phone"] { border-radius: clamp(14px, 2.2vw, 30px); }
+
+.row.solo { margin-left: auto; margin-right: auto; }
+.switcher .sw-stage { max-width: 960px; margin: 0 auto; }
+.switcher .sw-controls, .switcher > .cap { max-width: 960px; margin-left: auto; margin-right: auto; justify-content: center; text-align: center; }
+
+/* ---- Layout review pass ---- */
+.row.solo-wide { max-width: 1100px; margin: 0 auto; }
+.compare { max-width: 1100px; margin: 0 auto; width: 100%; user-select: none; -webkit-user-select: none; }
+.compare .cmp-frame { aspect-ratio: 2.2 / 1; min-height: 0; cursor: ew-resize; }
+.compare .cmp-layer { padding: 0; }
+.compare .cmp-layer img { width: 100%; height: 100%; max-height: none; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.compare .cmp-before { background: #FDE1E6; }
+.compare .cmp-after { background: #FFFFFF; }
+.compare .cmp-before img { width: 100%; }
+.row.tiles { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--gap); }
+.row.tiles > figure { flex: none !important; }
+.row.tiles > figure > img { background: #FFFFFF; padding: clamp(16px, 2.4vw, 36px); box-sizing: border-box; height: clamp(220px, 22vw, 340px); width: 100%; object-fit: contain; }
+.row.solo-portrait { max-width: 520px; margin: 0 auto; }
+@media (max-width: 760px) { .row.tiles { grid-template-columns: 1fr 1fr; } .row.tiles > figure:first-child { grid-column: 1 / -1; } }
+.row.store { max-width: 980px; margin: 0 auto; align-items: flex-end; }
+.row.store img { border-radius: 14px; }
+img[src*="rp-store-phone"] { border-radius: clamp(18px, 2.4vw, 32px); }
+
+.row.capped { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.swatch[style*="#F7F5F5"], .swatch[style*="#F5F2EE"], .swatch[style*="#FFFFFF"] { box-shadow: inset 0 0 0 1px var(--line); }
