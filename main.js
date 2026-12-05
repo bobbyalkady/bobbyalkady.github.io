@@ -38,7 +38,7 @@
 
   // Index: hovering a project previews its room and a thumbnail that follows the pointer.
   const peek = document.getElementById('peek');
-  document.querySelectorAll('.index a').forEach((a) => { const i = new Image(); i.src = a.dataset.thumb; });
+  if (matchMedia('(pointer:fine)').matches) { const warmThumbs = () => document.querySelectorAll('.index a').forEach((a) => { const i = new Image(); i.src = a.dataset.thumb; }); (window.requestIdleCallback || setTimeout)(warmThumbs, 1500); }
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('.index a').forEach((a) => {
     const enter = () => {
