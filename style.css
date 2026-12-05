@@ -468,5 +468,7 @@ img[src*="rp-store-"], img[src*="sh-web"], img[src*="mas-app-"], img[src*="fz-mo
 img[src*="sh-web"], img[src*="rp-store-desktop"] { border-radius: clamp(8px,1.2vw,14px); }
 img[src*="fz-icon"], img[src*="fz-ad"] { border-radius: clamp(8px,1.2vw,14px); }
 /* Frenzy mobile: acid green frame with breathing room, as in the deck */
-img[src*="fz-mobile"] { box-shadow: 0 8px 24px rgba(0,0,0,.35); outline: 2px solid #9BFF01; outline-offset: clamp(6px, .8vw, 10px); border-radius: clamp(18px, 2.4vw, 28px); }
-img[src*="fz-mobile"] + figcaption { margin-top: 20px; }
+img[src*="fz-mobile"] { box-shadow: 0 8px 24px rgba(0,0,0,.35); border: 2px solid #9BFF01; padding: clamp(12px, 1.6vw, 22px) 0; background: #000; box-sizing: border-box; object-fit: contain; border-radius: clamp(18px, 2.4vw, 28px); }
+
+
+img[src*="fz-web"] { border: 2px solid #9BFF01; border-radius: clamp(8px,1.1vw,12px); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
