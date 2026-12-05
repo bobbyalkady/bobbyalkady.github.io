@@ -247,3 +247,12 @@
     });
   });
 })();
+
+// tee graphics: wrap and zoom toward the pointer
+document.querySelectorAll('.row.zoomable figure > img').forEach(img=>{
+  const w=document.createElement('span');w.className='zoom';
+  img.parentNode.insertBefore(w,img);w.appendChild(img);
+  w.addEventListener('mousemove',e=>{const r=w.getBoundingClientRect();
+    img.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');
+    img.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');});
+});
