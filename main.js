@@ -272,23 +272,24 @@ document.querySelectorAll('.row.zoomable figure > img').forEach(img=>{
   // Order: what sits just below the viewer first, then further down, then anything above
   const order = () => {
     const y = window.scrollY;
-    const pos = imgs.filter(i => !i.complete).map(i => ({ i, top: i.getBoundingClientRect().top + y }));
+    const pos = imgs.filter(i => !i.dataset.q && !(i.complete && i.naturalWidth)).map(i => ({ i, top: i.getBoundingClientRect().top + y }));
     const below = pos.filter(p => p.top >= y).sort((a, b) => a.top - b.top);
     const above = pos.filter(p => p.top < y).sort((a, b) => b.top - a.top);
     return [...below, ...above].map(p => p.i);
   };
-  const idle = window.requestIdleCallback || (fn => setTimeout(() => fn({ timeRemaining: () => 8 }), 200));
+  const idle = window.requestIdleCallback ? (fn => window.requestIdleCallback(fn, { timeout: 1500 })) : (fn => setTimeout(fn, 200));
   let running = 0; const MAX = 2;
   const pump = () => {
     if (running >= MAX) return;
     const next = order()[0];
     if (!next) return;
     running++;
-    const done = () => { running--; idle(pump); };
+    let fin = false; const done = () => { if (fin) return; fin = true; running--; idle(pump); }; setTimeout(done, 10000);
     next.addEventListener('load', done, { once: true });
     next.addEventListener('error', done, { once: true });
+    next.dataset.q = '1';
     next.loading = 'eager';
-    if (next.complete) { next.removeEventListener('load', done); done(); }
+    if (next.complete && next.naturalWidth) { next.removeEventListener('load', done); next.removeEventListener('error', done); done(); }
     idle(pump);
   };
   const start = () => setTimeout(() => idle(pump), 1200);
