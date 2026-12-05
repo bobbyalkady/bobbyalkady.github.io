@@ -295,14 +295,20 @@ document.querySelectorAll('.row.zoomable figure > img').forEach(img=>{
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
 })();
 
-// ---- Videos: only play (and download) while on screen ----
+// ---- Videos: download early, play only while on screen ----
 (() => {
-  const vids = document.querySelectorAll('video[autoplay]');
-  if (!vids.length || !('IntersectionObserver' in window)) return;
+  const vids = [...document.querySelectorAll('video[autoplay]')];
+  if (!vids.length) return;
+  vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  // Fetch all clips soon after the page settles, so they are ready before the viewer arrives
+  const warm = () => vids.forEach(v => { v.preload = 'auto'; v.load(); });
+  if (document.readyState === 'complete') setTimeout(warm, 800);
+  else window.addEventListener('load', () => setTimeout(warm, 800), { once: true });
+  if (!('IntersectionObserver' in window)) { vids.forEach(v => { const p = v.play(); if (p) p.catch(() => {}); }); return; }
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
-    if (e.isIntersecting) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); }
+    if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); }
     else v.pause();
-  }), { rootMargin: '300px 0px' });
-  vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); io.observe(v); });
+  }), { threshold: 0.35 });
+  vids.forEach(v => io.observe(v));
 })();
