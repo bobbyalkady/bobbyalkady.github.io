@@ -515,3 +515,18 @@ img[src*="fz-web"] { border: 2px solid #9BFF01; border-radius: clamp(8px,1.1vw,1
   .contact a, .foot a { display: inline-block; padding: 10px 0; }
 
 }
+@media (max-width: 760px) {
+  /* Palette: equal squares in a clean 3-column grid, caption below it */
+  .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0; }
+  .swatch { min-height: 0; aspect-ratio: 1 / 1; padding: 12px; font-size: 14px; overflow: hidden; touch-action: manipulation; }
+  .swatch .sw-role, .swatch .sw-hex { font-size: 11px; }
+  .swatches + .cap { margin-top: 12px; }
+  /* Sync line: keep the drawn proportions, crop the sides instead of squashing */
+  #sync { overflow-x: clip; }
+  .body > .sync-line, .sync-line { width: 170vw; height: 38vw; margin-left: calc(50% - 85vw); margin-right: 0; }
+  /* Strips: each card is exactly as wide as its image, captions wrap under it */
+  .body .row:has(> figure + figure) > figure,
+  .more-body .row:has(> figure + figure) > figure { width: min-content; }
+  .body .row:has(> figure + figure) figcaption { max-width: none; min-width: 140px; }
+  .body .row:has(> figure + figure) { gap: 16px; }
+}
