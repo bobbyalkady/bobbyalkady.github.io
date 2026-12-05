@@ -255,4 +255,10 @@ document.querySelectorAll('.row.zoomable figure > img').forEach(img=>{
   w.addEventListener('mousemove',e=>{const r=w.getBoundingClientRect();
     img.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');
     img.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');});
+  // touch: tap to zoom in at that spot, tap again to zoom out
+  w.addEventListener('click',e=>{ if(!matchMedia('(hover:none)').matches) return;
+    const r=w.getBoundingClientRect();
+    img.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');
+    img.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');
+    w.classList.toggle('zoomed');});
 });
