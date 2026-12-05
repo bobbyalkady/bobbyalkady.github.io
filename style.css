@@ -383,3 +383,9 @@ figure img { width: 100%; cursor: zoom-in; }
   .pin figcaption { opacity: 1; }
   .board-bar .grid-btn { display: none; }
 }
+
+.sub { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: var(--gap); border-top: 1px solid var(--fg); padding-top: 18px; margin-bottom: calc(-1 * clamp(40px, 6vw, 96px) + 24px); }
+.sub-title { grid-column: 1 / span 4; margin: 0; font: 500 clamp(22px, 2vw, 32px)/1.15 var(--sans); letter-spacing: -.01em; }
+.sub-text { grid-column: 6 / span 6; margin: 0; color: var(--mu); max-width: 56ch; }
+.row video { display: block; width: 100%; height: auto; background: #000; }
+@media (max-width: 760px) { .sub-title, .sub-text { grid-column: 1 / -1; } .sub-text { margin-top: 8px; } }
