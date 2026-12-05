@@ -302,7 +302,6 @@ figure img { width: 100%; cursor: zoom-in; }
 
 /* Masrawy switcher keeps its own black stage */
 .switcher .sw-stage { max-width: none; aspect-ratio: 2.2 / 1; max-height: none; background: #000; transition: background-color .3s; }
-.switcher .sw-stage:has(img[data-sw="mourning"]:not([hidden])) { background: #F7F5F6; }
 .switcher .sw-stage img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
 
 /* Phone screens, side by side at phone size */
