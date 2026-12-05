@@ -293,7 +293,9 @@ document.querySelectorAll('.row.zoomable figure > img').forEach(img=>{
     idle(pump);
   };
   const start = () => setTimeout(() => idle(pump), 1200);
-  if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+  // Start on load, or after 3s at most if a slow third-party request holds the load event back
+  let started = false; const go = () => { if (!started) { started = true; start(); } };
+  if (document.readyState === 'complete') go(); else { window.addEventListener('load', go, { once: true }); setTimeout(go, 3000); }
 })();
 
 // ---- Videos: download early, play only while on screen ----
@@ -314,7 +316,8 @@ document.querySelectorAll('.row.zoomable figure > img').forEach(img=>{
     Promise.all(visible.map(i => i.complete ? 0 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })))
       .then(() => setTimeout(warm, 1500));
   };
-  if (document.readyState === 'complete') afterFirstScreen(); else window.addEventListener('load', afterFirstScreen, { once: true });
+  let vs = false; const vgo = () => { if (!vs) { vs = true; afterFirstScreen(); } };
+  if (document.readyState === 'complete') vgo(); else { window.addEventListener('load', vgo, { once: true }); setTimeout(vgo, 3500); }
   if (!('IntersectionObserver' in window)) { vids.forEach(v => { const p = v.play(); if (p) p.catch(() => {}); }); return; }
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
