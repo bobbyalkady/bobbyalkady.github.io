@@ -462,5 +462,8 @@ figure.is-old img { filter: grayscale(1); opacity: .55; }
 }
 /* website and app screens: a hairline keeps their edges on same-colour rooms */
 img[src*="rp-store-"], img[src*="sh-web"], img[src*="mas-app-"], img[src*="fz-mobile"], img[src*="fz-icon-white"], img[src*="fz-ad"] {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 24%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 40%, transparent);
 }
+
+img[src*="sh-web"], img[src*="rp-store-desktop"] { border-radius: clamp(8px,1.2vw,14px); }
+img[src*="fz-icon"], img[src*="fz-ad"] { border-radius: clamp(8px,1.2vw,14px); }
