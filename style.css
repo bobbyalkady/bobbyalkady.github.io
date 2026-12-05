@@ -432,8 +432,8 @@ figure.is-old img { filter: grayscale(1); opacity: .55; }
 @media (prefers-reduced-motion: reduce) { .row.zoomable .zoom > img { transition: none; } }
 
 /* hero work strip: the work before the CV */
-.hero-strip { display: flex; gap: var(--gap); margin: clamp(28px,4vw,56px) 0 clamp(28px,4vw,48px); height: clamp(150px, 19vw, 300px); }
-.hs-tile { position: relative; display: block; min-width: 0; overflow: hidden; text-decoration: none; }
+.hero-strip { display: flex; align-items: flex-start; gap: var(--gap); margin: clamp(28px,4vw,56px) 0 clamp(28px,4vw,48px); }
+.hs-tile { position: relative; display: block; min-width: 0; overflow: hidden; text-decoration: none; aspect-ratio: var(--ar, 1); }
 .hs-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .hs-tile[style*="background"] img { object-fit: contain; padding: 14%; }
 .hs-tile:hover img { transform: scale(1.04); }
