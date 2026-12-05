@@ -38,7 +38,7 @@
 
   // Index: hovering a project previews its room and a thumbnail that follows the pointer.
   const peek = document.getElementById('peek');
-  if (matchMedia('(pointer:fine)').matches) { const warmThumbs = () => document.querySelectorAll('.index a').forEach((a) => { const i = new Image(); i.src = a.dataset.thumb; }); (window.requestIdleCallback || setTimeout)(warmThumbs, 1500); }
+  if (matchMedia('(pointer:fine)').matches) { const warmThumbs = () => document.querySelectorAll('.index a').forEach((a) => { const i = new Image(); i.src = a.dataset.thumb; }); if (window.requestIdleCallback) window.requestIdleCallback(warmThumbs, { timeout: 3000 }); else setTimeout(warmThumbs, 1500); }
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('.index a').forEach((a) => {
     const enter = () => {
@@ -301,9 +301,19 @@ document.querySelectorAll('.row.zoomable figure > img').forEach(img=>{
   if (!vids.length) return;
   vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
   // Fetch all clips soon after the page settles, so they are ready before the viewer arrives
-  const warm = () => vids.forEach(v => { v.preload = 'auto'; v.load(); });
-  if (document.readyState === 'complete') setTimeout(warm, 800);
-  else window.addEventListener('load', () => setTimeout(warm, 800), { once: true });
+  // Wait until the first screen's images are in, then fetch the clips one after another
+  const warm = async () => {
+    for (const v of vids) {
+      v.preload = 'auto'; v.load();
+      await new Promise(r => { if (v.readyState >= 3) r(); else { v.addEventListener('canplaythrough', r, { once: true }); setTimeout(r, 8000); } });
+    }
+  };
+  const afterFirstScreen = () => {
+    const visible = [...document.images].filter(i => { const b = i.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0; });
+    Promise.all(visible.map(i => i.complete ? 0 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })))
+      .then(() => setTimeout(warm, 1500));
+  };
+  if (document.readyState === 'complete') afterFirstScreen(); else window.addEventListener('load', afterFirstScreen, { once: true });
   if (!('IntersectionObserver' in window)) { vids.forEach(v => { const p = v.play(); if (p) p.catch(() => {}); }); return; }
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
