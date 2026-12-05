@@ -262,3 +262,47 @@ document.querySelectorAll('.row.zoomable figure > img').forEach(img=>{
     img.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');
     w.classList.toggle('zoomed');});
 });
+
+// ---- Image loading: nearest first, then the rest of the page in reading order ----
+(() => {
+  const imgs = [...document.querySelectorAll('img[loading="lazy"]')];
+  if (!imgs.length) return;
+  const conn = navigator.connection || {};
+  if (conn.saveData || /2g/.test(conn.effectiveType || '')) return; // leave it to native lazy loading
+  // Order: what sits just below the viewer first, then further down, then anything above
+  const order = () => {
+    const y = window.scrollY;
+    const pos = imgs.filter(i => !i.complete).map(i => ({ i, top: i.getBoundingClientRect().top + y }));
+    const below = pos.filter(p => p.top >= y).sort((a, b) => a.top - b.top);
+    const above = pos.filter(p => p.top < y).sort((a, b) => b.top - a.top);
+    return [...below, ...above].map(p => p.i);
+  };
+  const idle = window.requestIdleCallback || (fn => setTimeout(() => fn({ timeRemaining: () => 8 }), 200));
+  let running = 0; const MAX = 2;
+  const pump = () => {
+    if (running >= MAX) return;
+    const next = order()[0];
+    if (!next) return;
+    running++;
+    const done = () => { running--; idle(pump); };
+    next.addEventListener('load', done, { once: true });
+    next.addEventListener('error', done, { once: true });
+    next.loading = 'eager';
+    if (next.complete) { next.removeEventListener('load', done); done(); }
+    idle(pump);
+  };
+  const start = () => setTimeout(() => idle(pump), 1200);
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+})();
+
+// ---- Videos: only play (and download) while on screen ----
+(() => {
+  const vids = document.querySelectorAll('video[autoplay]');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); }
+    else v.pause();
+  }), { rootMargin: '300px 0px' });
+  vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); io.observe(v); });
+})();
