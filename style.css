@@ -472,3 +472,46 @@ img[src*="fz-mobile"] { box-shadow: 0 8px 24px rgba(0,0,0,.35); border: 2px soli
 
 
 img[src*="fz-web"] { border: 2px solid #9BFF01; border-radius: clamp(8px,1.1vw,12px); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+
+/* ================= Phones ================= */
+.only-touch { display: none; }
+@media (max-width: 760px) {
+  .only-desk { display: none; }
+  .only-touch { display: inline; }
+  #gridBtn { display: none; }
+
+  /* Rows of two or more become one swipeable strip; the next image peeks in */
+  .body .row:has(> figure + figure),
+  .more-body .row:has(> figure + figure),
+  .sy-tiles {
+    display: flex; flex-wrap: nowrap !important; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad));
+    padding: 4px var(--pad) 8px; scroll-padding-inline: var(--pad);
+    gap: 12px; max-width: none !important; align-items: flex-start;
+  }
+  .body .row:has(> figure + figure)::-webkit-scrollbar, .sy-tiles::-webkit-scrollbar { display: none; }
+  .body .row:has(> figure + figure) > figure,
+  .more-body .row:has(> figure + figure) > figure {
+    flex: 0 0 auto !important; width: auto; max-width: 76vw; scroll-snap-align: start;
+  }
+  .body .row:has(> figure + figure) > figure > img,
+  .body .row:has(> figure + figure) > figure > video,
+  .body .row:has(> figure + figure) > figure > .zoom,
+  .more-body .row:has(> figure + figure) > figure > img {
+    width: auto; height: auto; max-width: 76vw; max-height: min(58vh, 420px);
+  }
+  .body .row:has(> figure + figure) > figure > .zoom { width: min(76vw, 58vh, 420px); }
+  .body .row:has(> figure + figure) > figure > .zoom > img { width: 100%; height: auto; max-height: none; }
+  .body .row:has(> figure + figure) figcaption { max-width: min(76vw, 320px); }
+  .sy-tiles > .sy-tile { flex: 0 0 78vw; scroll-snap-align: start; }
+  /* tiles row (Rasha Pasha wordmark details) follows the same strip */
+  .row.tiles:has(> figure + figure) > figure > img { height: min(46vh, 300px); width: auto; max-width: 76vw; padding: 18px; }
+
+  figcaption { font-size: 12px; }
+  /* Comfortable tap targets */
+  .bar-nav a { padding: 12px 6px; margin: -12px 0; }
+  .bar-nav .bar-hire { padding: 10px 14px; margin: -10px 0; }
+  .contact a, .foot a { display: inline-block; padding: 10px 0; }
+
+}

@@ -93,7 +93,7 @@
   const lbCap = lb.querySelector('.lb-cap');
   document.querySelectorAll('figure img').forEach((img) => {
     img.addEventListener('click', () => {
-      lbImg.src = img.currentSrc || img.src;
+      lbImg.src = img.getAttribute('src') || img.currentSrc;
       lbImg.alt = img.alt;
       const cap = img.closest('figure').querySelector('figcaption');
       lbCap.textContent = cap ? cap.textContent : '';
