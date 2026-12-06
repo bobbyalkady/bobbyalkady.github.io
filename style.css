@@ -232,10 +232,6 @@ figure img { width: 100%; cursor: zoom-in; }
 #roomLabel { color: var(--fg); }
 
 /* Grid overlay, toggled with G */
-.grid-overlay { position: fixed; inset: 0; z-index: 30; pointer-events: none; display: none; }
-.grid-overlay.on { display: block; }
-.grid-overlay .wrap { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
-.grid-overlay span { background: color-mix(in srgb, #FF2A1A 12%, transparent); border-left: 1px solid rgba(255,42,26,.5); border-right: 1px solid rgba(255,42,26,.5); }
 .grid-btn {
   font: 400 13px/1.5 var(--mono); color: var(--mu); background: none; border: 1px solid var(--line);
   padding: 4px 10px; cursor: pointer; border-radius: 0;
@@ -478,7 +474,6 @@ img[src*="fz-web"] { border: 2px solid #9BFF01; border-radius: clamp(8px,1.1vw,1
 @media (max-width: 760px) {
   .only-desk { display: none; }
   .only-touch { display: inline; }
-  #gridBtn { display: none; }
 
   /* Rows of two or more become one swipeable strip; the next image peeks in */
   .body .row:has(> figure + figure),

@@ -155,21 +155,6 @@
     document.querySelectorAll('.ch-title, .contact-title').forEach((t) => tio.observe(t));
   }
 
-  // Grid overlay: press G or use the footer button
-  const overlay = document.getElementById('gridOverlay');
-  const btn = document.getElementById('gridBtn');
-  const toggleGrid = () => {
-    const on = overlay.classList.toggle('on');
-    btn.setAttribute('aria-pressed', String(on));
-    btn.textContent = on ? 'Hide the grid (G)' : 'Show the grid (G)';
-  };
-  btn.addEventListener('click', toggleGrid);
-  window.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() !== 'g' || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (/input|textarea|select/i.test(document.activeElement.tagName)) return;
-    toggleGrid();
-  });
-
 })();
 
 // ---- Chapter tools: swatch copy, Sync line drawn by scroll, rhythm marks with the Cairo hour ----
