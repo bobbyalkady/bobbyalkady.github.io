@@ -457,7 +457,7 @@ figure.is-old img { filter: grayscale(1); opacity: .55; }
   .bar-nav a[href="#about"], .bar-nav a[href="#contact"] { display: none; }
 }
 /* website and app screens: a hairline keeps their edges on same-colour rooms */
-img[src*="rp-store-"], img[src*="sh-web"], img[src*="mas-app-"], img[src*="fz-mobile"], img[src*="fz-icon-white"], img[src*="fz-ad"], img[src*="gm-word.webp"], img[src*="gm-g-light"], img[src*="gm-card-front"] {
+img[src*="rp-store-"], img[src*="sh-web"], img[src*="mas-app-"], img[src*="fz-mobile"], img[src*="fz-icon-white"], img[src*="fz-ad"], img[src*="gm-word.webp"], img[src*="gm-g-light"], img[src*="gm-stationery"] {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 40%, transparent);
 }
 
