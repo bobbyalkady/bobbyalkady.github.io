@@ -10,6 +10,7 @@
     gulf:       { bg: '#100E3C', fg: '#F2F0EC', mu: '#B4B2D6', line: '#2C2A66' },
     terraline:  { bg: '#F5F2EE', fg: '#624C5F', mu: '#6E6670', line: '#D9D5CF' },
     sync:       { bg: '#2A1D19', fg: '#EFE7E1', mu: '#BBA99E', line: '#4A3830' },
+    gemini:     { bg: '#F4F4F3', fg: '#211F1F', mu: '#5E5A5A', line: '#DCDCDA' },
     more:       { bg: '#000000', fg: '#F2F0EC', mu: '#A6A39D', line: '#2A2A2A' },
     playground: { bg: '#F6AD0A', fg: '#161615', mu: '#40300C', line: '#D28E0C' }
   };
